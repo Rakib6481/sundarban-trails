@@ -1,0 +1,203 @@
+/* ==========================================================================
+   Sundarban Trails - style.css (single external stylesheet)
+   Sections: 1 Tokens | 2 Base | 3 Header/Nav | 4 Hero slider | 5 Layout
+             6 Cards | 7 Tables | 8 Forms | 9 FAQ | 10 Footer | 11 Utilities
+             12 Responsive breakpoints
+   Colour contrast: all text/background pairs below are >= 4.5:1.
+   ========================================================================== */
+
+/* 1. Design tokens ------------------------------------------------------- */
+:root {
+  --mangrove: #0b5d4b;      /* primary: deep mangrove green  */
+  --mangrove-dark: #073f33;
+  --river: #0e7490;         /* secondary: river teal         */
+  --marigold: #f5b82e;      /* highlight: buttons (dark text) */
+  --marigold-dark: #d99a0b;
+  --ink: #14231f;           /* body text                     */
+  --muted: #4a5a55;
+  --paper: #f2f7f5;         /* alternate section background  */
+  --line: #d3e0db;
+  --radius: 10px;
+  --shadow: 0 2px 10px rgba(7, 63, 51, .10);
+}
+
+/* 2. Base ---------------------------------------------------------------- */
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; color: var(--mangrove-dark); }
+h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+img { max-width: 100%; height: auto; }
+a { color: var(--river); }
+a:hover { color: var(--mangrove-dark); }
+:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+
+.skip-link {
+  position: absolute; left: -999px; top: 0; z-index: 3000;
+  background: #fff; color: var(--mangrove-dark); padding: .6rem 1rem; font-weight: 600;
+}
+.skip-link:focus { left: .5rem; top: .5rem; }
+
+/* 3. Header / navigation ------------------------------------------------- */
+.site-header { background: var(--mangrove); position: sticky; top: 0; z-index: 1030; }
+.site-header .navbar-brand {
+  color: #fff; font-family: Georgia, serif; font-weight: 700; font-size: 1.3rem;
+  display: flex; align-items: center; gap: .55rem;
+}
+.site-header .nav-link { color: #e8fbf4; font-weight: 500; border-radius: 8px; padding: .55rem .85rem; }
+.site-header .nav-link:hover { color: #fff; background: rgba(255, 255, 255, .14); }
+.site-header .nav-link.active { color: var(--ink); background: var(--marigold); }
+
+/* 4. Hero slider --------------------------------------------------------- */
+.hero-slider { position: relative; overflow: hidden; background: var(--mangrove-dark); color: #fff; }
+.slides { position: relative; height: clamp(300px, 60vh, 580px); }
+.slide { position: absolute; inset: 0; margin: 0; opacity: 0; visibility: hidden; transition: opacity .8s, visibility .8s; }
+.slide.is-active { opacity: 1; visibility: visible; }
+.slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slide-caption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 3rem 0 3.6rem; background: linear-gradient(transparent, rgba(0, 0, 0, .8));
+}
+.slide-title { font-family: Georgia, serif; font-size: clamp(1.5rem, 4.5vw, 2.8rem); font-weight: 700; margin: 0 0 .25rem; }
+.slide-text { max-width: 46ch; margin-bottom: .9rem; }
+.slider-btn {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 5;
+  width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff;
+  background: rgba(0, 0, 0, .55); color: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer;
+}
+.slider-btn:hover { background: rgba(0, 0, 0, .8); }
+.slider-btn.prev { left: .75rem; }
+.slider-btn.next { right: .75rem; }
+.slider-controls { position: absolute; bottom: .8rem; left: 0; right: 0; z-index: 5; display: flex; justify-content: center; align-items: center; gap: .6rem; }
+.dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; background: transparent; padding: 0; cursor: pointer; }
+.dot[aria-current="true"] { background: var(--marigold); border-color: var(--marigold); }
+.slider-toggle { border: 2px solid #fff; background: rgba(0, 0, 0, .55); color: #fff; border-radius: 20px; font-size: .8rem; padding: .1rem .7rem; cursor: pointer; }
+
+/* 5. Layout -------------------------------------------------------------- */
+.section { padding: 3.5rem 0; }
+.section-alt { background: var(--paper); }
+.page-banner { background: var(--mangrove); color: #fff; padding: 2.2rem 0 1.8rem; }
+.page-banner h1 { color: #fff; margin-bottom: .3rem; }
+.page-banner p { margin: 0; max-width: 60ch; color: #e8fbf4; }
+.breadcrumb-wrap { background: var(--paper); border-bottom: 1px solid var(--line); }
+.breadcrumb { margin: 0; padding: .65rem 0; font-size: .92rem; }
+.breadcrumb-item + .breadcrumb-item::before { color: var(--muted); }
+.lead-narrow { max-width: 62ch; }
+.cta-band { background: var(--mangrove-dark); color: #fff; padding: 2.8rem 0; }
+.cta-band h2 { color: #fff; }
+
+/* 6. Buttons, cards, badges --------------------------------------------- */
+.btn-accent { background: var(--marigold); color: var(--ink); border: 0; font-weight: 600; }
+.btn-accent:hover, .btn-accent:focus { background: var(--marigold-dark); color: var(--ink); }
+.btn-brand { background: var(--mangrove); color: #fff; border: 0; }
+.btn-brand:hover, .btn-brand:focus { background: var(--mangrove-dark); color: #fff; }
+.btn-outline-brand { border: 2px solid var(--mangrove); color: var(--mangrove); background: transparent; }
+.btn-outline-brand:hover { background: var(--mangrove); color: #fff; }
+
+.card { border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.dest-card img { aspect-ratio: 2 / 1; object-fit: cover; width: 100%; }
+.badge-soft { display: inline-block; font-size: .78rem; font-weight: 600; padding: .15rem .6rem; border-radius: 20px; background: #dff1ea; color: var(--mangrove-dark); }
+.badge-type { background: #d9f0f5; color: #0b4d5f; }
+.price-tag { font-size: 1.25rem; font-weight: 700; color: var(--river); margin-bottom: 0; }
+.price-tag small { font-size: .8rem; font-weight: 400; color: var(--muted); }
+
+.feature-card { border-left: 6px solid var(--river); }
+.team-card img { width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--line); }
+.team-role { color: var(--river); font-weight: 600; font-size: .92rem; }
+.timeline { list-style: none; padding-left: 0; border-left: 3px solid var(--river); margin-left: .5rem; }
+.timeline li { padding: 0 0 1.1rem 1.2rem; position: relative; }
+.timeline li::before { content: ""; position: absolute; left: -9px; top: .55rem; width: 15px; height: 15px; border-radius: 50%; background: var(--marigold); border: 2px solid var(--mangrove); }
+.timeline strong { color: var(--mangrove-dark); }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; margin: 1rem 0 1.5rem; padding: 0; list-style: none; }
+.facts li { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: .6rem .8rem; }
+.facts span { display: block; font-size: .8rem; color: var(--muted); }
+.itinerary { list-style: none; padding: 0; }
+.itinerary li { border-left: 4px solid var(--marigold); padding: .2rem 0 .2rem 1rem; margin-bottom: 1rem; }
+.itinerary h3 { font-size: 1.1rem; margin-bottom: .2rem; }
+
+/* 7. Tables -------------------------------------------------------------- */
+.compare-table { border: 1px solid var(--line); background: #fff; }
+.compare-table thead th { background: var(--mangrove); color: #fff; text-align: center; vertical-align: middle; }
+.compare-table thead th:first-child { text-align: left; }
+.compare-table tbody th { background: var(--paper); font-weight: 600; }
+.compare-table td { text-align: center; vertical-align: middle; }
+.compare-table .featured-col { background: #fff7de; }
+.compare-table caption { caption-side: top; color: var(--muted); padding-top: 0; }
+
+/* 8. Forms --------------------------------------------------------------- */
+.form-panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); }
+.form-label { font-weight: 600; }
+.required::after { content: " *"; color: #b42318; }
+.form-control, .form-select { border-color: #7b8f89; }
+.form-control:focus, .form-select:focus { border-color: var(--river); box-shadow: 0 0 0 .2rem rgba(14, 116, 144, .25); }
+.field-error { color: #b42318; font-size: .875rem; margin-top: .25rem; }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { font-size: 1rem; font-weight: 600; float: none; width: auto; padding: 0; margin-bottom: .4rem; }
+.estimate { position: sticky; top: 88px; border: 2px solid var(--river); border-radius: var(--radius); background: #fff; padding: 1.25rem; }
+.estimate h2 { font-size: 1.25rem; }
+.estimate dl { margin: 0; }
+.estimate .row-line { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; border-bottom: 1px dashed var(--line); }
+.estimate dt { font-weight: 400; }
+.estimate dd { margin: 0; font-weight: 600; text-align: right; }
+.estimate .discount dd, .estimate .discount dt { color: #0a6b3d; }
+.estimate .final { border-bottom: 0; font-size: 1.3rem; padding-top: .7rem; }
+.estimate .final dt, .estimate .final dd { font-weight: 700; color: var(--mangrove-dark); }
+.success-box { border: 2px solid #0a6b3d; background: #e8f7ef; border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+
+/* 9. FAQ accordion ------------------------------------------------------- */
+.faq-item { border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: .6rem; background: #fff; overflow: hidden; }
+.faq-q {
+  width: 100%; text-align: left; background: #fff; border: 0; padding: .9rem 1.1rem;
+  font-weight: 600; color: var(--mangrove-dark); display: flex; justify-content: space-between; align-items: center; gap: 1rem; cursor: pointer;
+}
+.faq-q:hover { background: var(--paper); }
+.faq-q::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--river); }
+.faq-q[aria-expanded="true"]::after { content: "\2212"; }
+.faq-a { padding: 0 1.1rem 1rem; margin: 0; }
+
+/* 10. Footer ------------------------------------------------------------- */
+.site-footer { background: var(--mangrove-dark); color: #dff1ea; padding: 2.5rem 0 1.2rem; }
+.site-footer h2 { font-size: 1.05rem; color: #fff; font-family: "Segoe UI", system-ui, sans-serif; font-weight: 700; }
+.site-footer a { color: #fff; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+.site-footer li { margin-bottom: .3rem; }
+.footer-bottom { border-top: 1px solid rgba(255, 255, 255, .25); margin-top: 1.5rem; padding-top: 1rem; font-size: .88rem; }
+
+/* 11. Utilities ---------------------------------------------------------- */
+.scroll-top {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 1040; width: 48px; height: 48px; border-radius: 50%;
+  border: 2px solid var(--mangrove-dark); background: var(--marigold); color: var(--ink); font-size: 1.4rem; font-weight: 700;
+  cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; box-shadow: var(--shadow);
+}
+.scroll-top.show { opacity: 1; visibility: visible; }
+.diagram-wrap { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: .5rem; }
+.diagram-wrap svg { width: 100%; height: auto; display: block; }
+
+/* 12. Responsive breakpoints -------------------------------------------- */
+/* Tablet and below (<= 991px) */
+@media (max-width: 991.98px) {
+  .estimate { position: static; margin-top: 1.5rem; }
+  .site-header .nav-link { margin: .1rem 0; }
+}
+/* Mobile (<= 767px) */
+@media (max-width: 767.98px) {
+  .section { padding: 2.5rem 0; }
+  .slide-caption { padding-bottom: 4rem; }
+  .slider-btn { width: 38px; height: 38px; }
+  .form-panel { padding: 1rem; }
+}
+/* Small phones (<= 400px, e.g. 375x812) */
+@media (max-width: 400px) {
+  .slide-text { display: none; }
+  .site-header .navbar-brand { font-size: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
