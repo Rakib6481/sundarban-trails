@@ -165,7 +165,7 @@ function initScrollTop() {
 /* 5. DESTINATION CARDS + REGION / TYPE / PRICE FILTERS ------------------ */
 function cardHTML(d) {
   return `<div class="col-md-6 col-lg-4"><article class="card dest-card h-100">
-    <img src="images/${d.image}" class="card-img-top" alt="${d.alt}" width="600" height="300" loading="lazy">
+    <img src="${d.image}" class="card-img-top" alt="${d.alt}" width="600" height="300" loading="lazy">
     <div class="card-body d-flex flex-column">
       <div class="mb-2"><span class="badge-soft">${d.region}</span> <span class="badge-soft badge-type">${d.type}</span></div>
       <h3 class="h5 card-title">${d.name}</h3>
@@ -222,7 +222,7 @@ function initDetail() {
   root.innerHTML = `
     <div class="row g-4">
       <div class="col-lg-7">
-        <img src="images/${d.image}" alt="${d.alt}" width="1200" height="600" class="img-fluid rounded mb-3">
+        <img src="${d.image}" alt="${d.alt}" width="1200" height="600" class="img-fluid rounded mb-3">
         <h1>${d.name}</h1>
         <p><span class="badge-soft">${d.region}</span> <span class="badge-soft badge-type">${d.type}</span></p>
         <p class="lead-narrow">${d.summary}</p>
